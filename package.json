@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@playwright/test": "^1.65.0",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "22.20.0",
     "@types/proper-lockfile": "4.1.4",
