@@ -1,0 +1,22 @@
+{
+  "study": "https://github.com/nocoo/hexly.ai/tree/main/artwork/logo-family/pi-superagent/2026-11-12-01",
+  "localStudy": "artwork/logo-family/pi-superagent/2026-11-12-01",
+  "finishing": "02",
+  "model": "gpt-image-2.5-sunburst",
+  "nativeSize": 2048,
+  "rawSha256": "3bc820b7efafa7f2dd507bc44796a8ed78f00b1875c30b5b3e90c9919562365b",
+  "masters": [
+    {
+      "path": "logo.png",
+      "sha256": "30dce4eab7240a9408fe73dc250c8f50009432f5be02a9022ba5c9fdaa911013"
+    },
+    {
+      "path": "assets/brand/icon.png",
+      "sha256": "bd90f268a9502d60989081d51170bd25cf7e51cfa01d8a1c584872eecc8c1a9e"
+    },
+    {
+      "path": "assets/brand/icon-rounded.png",
+      "sha256": "fefdb24c22895addd9b47ea775c3039b0fd83ba285afe2a3c8bde6607e7cd827"
+    }
+  ]
+}

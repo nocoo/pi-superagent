@@ -1,3 +1,4 @@
+<p align="center"><img src="assets/brand/icon-rounded.png" alt="pi-superagent" width="128" height="128" /></p>
 <h1 align="center">pi-superagent</h1>
 
 <p align="center">基于 Pi SDK 的本地策略治理型编码与任务 Agent。</p>

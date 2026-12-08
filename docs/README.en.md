@@ -1,3 +1,4 @@
+<p align="center"><img src="../assets/brand/icon-rounded.png" alt="pi-superagent" width="128" height="128" /></p>
 <h1 align="center">pi-superagent</h1>
 
 <p align="center">A local, policy-governed coding and task agent built on the Pi SDK.</p>
