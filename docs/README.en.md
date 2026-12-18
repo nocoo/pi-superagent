@@ -73,7 +73,7 @@ Configuration is changed with `pi-superagent config set`, `config edit`, or `con
 
 ## Development
 
-Requires Node >=22.19.0 (CI pins `26.12.1`) and `pnpm 11.6.0`:
+Requires Node >=22.19.0 (CI pins `26.15.1`) and `pnpm 11.6.0`:
 
 ```sh
 pnpm install --frozen-lockfile

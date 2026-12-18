@@ -73,7 +73,7 @@ pi-superagent run --verbose
 
 ## 开发
 
-运行环境要求 Node >=22.19.0（CI 锁定 `26.12.1`）与 `pnpm 11.6.0`：
+运行环境要求 Node >=22.19.0（CI 锁定 `26.15.1`）与 `pnpm 11.6.0`：
 
 ```sh
 pnpm install --frozen-lockfile

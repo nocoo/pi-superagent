@@ -1,6 +1,6 @@
 {
   "name": "pi-superagent",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "private": true,
   "license": "MIT",
   "description": "A CLI-first general-purpose multi-task agent with persistent Pi coordination and a local management panel.",
