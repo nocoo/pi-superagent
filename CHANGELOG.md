@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.6
+
+- Migrate toolchain from `pnpm` (Biome/Vitest) to Bun `1.5.0` native `check`/`lint`/`fmt`/`test`, lockfile (`bun.lock`), `.githooks/pre-commit`, and native Bun CI slots.
+- Bump `nocoo/base-ci` to `v2026.29` (`38ddab065c72`).
+
 ## 0.0.5
 
 - Bump `nocoo/base-ci` to `v2026.27` (`a8a318475855`) and pin Node.js `26.15.1` (CVE-2026-143945).
