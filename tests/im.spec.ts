@@ -2,7 +2,7 @@
  * The local IM: how a message becomes a Trigger, what is dropped, and how the read position advances. These are the four
  * responsibilities [docs/008](../docs/008-cookbook.md) says every Source carries, so they are tested rather than assumed.
  */
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

@@ -6,7 +6,8 @@
     "outDir": "lib",
     "rootDir": "src",
     "allowImportingTsExtensions": false,
-    "rewriteRelativeImportExtensions": true
+    "rewriteRelativeImportExtensions": true,
+    "types": ["node"]
   },
   "include": ["src"]
 }

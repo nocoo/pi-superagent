@@ -3,7 +3,7 @@
  * the error codes, and the rule that a write says what it changed. Each case runs the built CLI as a child process,
  * because that is what a person and a script both do.
  */
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "bun:test";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -31,7 +31,7 @@ interface Result {
 
 /** Runs the CLI and returns its streams and status without throwing on a non-zero exit. */
 function run(args: string[], options: { cwd?: string; env?: Record<string, string> } = {}): Result {
-  const result = spawnSync(process.execPath, [cli, ...args], {
+  const result = spawnSync("node", [cli, ...args], {
     encoding: "utf8",
     cwd: options.cwd,
     env: { ...process.env, ...options.env },

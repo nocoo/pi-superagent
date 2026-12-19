@@ -56,7 +56,7 @@ function parseOptions(
   spec: OptionSpec,
 ): Record<string, string | boolean> {
   const result: Record<string, string | boolean> = {};
-  for (let index = start; index < args.length; ) {
+  for (let index = start; index < args.length;) {
     const name = args[index];
     if (name === undefined) break;
     if (!name.startsWith("--"))

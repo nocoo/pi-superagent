@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -105,10 +105,11 @@ function fixture(maxWorkers = 1) {
       await item?.session.abort();
     },
   };
-  let engine!: Engine;
+  // Assigned after constructing `executor`, which reads `engine` lazily in submitReport.
+  const holder: { engine?: Engine } = {};
   const executor = new PiExecutor({
     get engine() {
-      return engine;
+      return holder.engine!;
     },
     store,
     effects,
@@ -122,10 +123,10 @@ function fixture(maxWorkers = 1) {
     submitReport: async (id, assignmentId, report) => {
       if (runningAssignment(store.tickets.get(id)!)?.id !== assignmentId)
         throw new Error("Assignment ended");
-      engine.report(id, report);
+      holder.engine!.report(id, report);
     },
   });
-  engine = new Engine({
+  const engine = new Engine({
     repo: store,
     policy: () => settingsPolicy(store.settings(), sources),
     scope: sources,
@@ -138,6 +139,7 @@ function fixture(maxWorkers = 1) {
       execution: { name: ticket.id, directory: join(directory, ticket.id), assignment: "" },
     }),
   });
+  holder.engine = engine;
   let counter = 0;
   const accept = (text: string) => {
     const id = `event-${++counter}`;

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "bun:test";
 import {
   Engine,
   MemoryRepositories,
@@ -272,7 +272,7 @@ describe("eval", () => {
     expect(h.outbox).toEqual([
       {
         id: key("ack", "1"),
-        channel: trigger("1").channel,
+        channel: trigger("1").channel!,
         text: "ok",
         kind: "acknowledgement",
         ticketId: ticket.id,
@@ -935,7 +935,7 @@ describe("follow-up owners", () => {
       const copies = h.repo.tickets
         .get(ticketId)!
         .inputs.filter((input) => input.kind === "trigger" && input.triggerId === "2");
-      expect(h.delivered).toContainEqual([ticketId, copies[1]?.id]);
+      expect(h.delivered).toContainEqual([ticketId, copies[1]!.id]);
       expect(h.repo.tickets.get(ticketId)!.ended).toBeUndefined();
       expect(followupOwners(trigger("2"), h.repo)).toEqual([ticketId]);
     }
@@ -1237,7 +1237,7 @@ describe("policy change", () => {
     const told = h.repo.tickets
       .get(decision.ticketId!)!
       .inputs.find((input) => input.kind === "policy-changed")!;
-    expect(h.delivered).toEqual([[decision.ticketId, told.id]]);
+    expect(h.delivered).toEqual([[decision.ticketId!, told.id]]);
   });
   it("does not start evals while paused", async () => {
     const h = harness({ paused: true });
@@ -1729,12 +1729,12 @@ describe("replies", () => {
       }).id,
     ).toBe(key("attention-reply", attention.id));
     // A question goes where the message that raised it was written.
-    expect(h.outbox.at(-1)!.channel).toEqual(asked.channel);
+    expect(h.outbox.at(-1)!.channel).toEqual(asked.channel!);
     h.engine.report(ticketId, { state: "ready", summary: "Done" });
     expect(h.engine.reply({ purpose: "result", ticketId, text: "Done" })).toMatchObject({
       status: "pending",
     });
-    expect(h.outbox.at(-1)!.channel).toEqual(trigger("1").channel);
+    expect(h.outbox.at(-1)!.channel).toEqual(trigger("1").channel!);
   });
 });
 describe("ticket commands", () => {

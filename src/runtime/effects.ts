@@ -72,8 +72,10 @@ export class Effects {
   /** Upserts an effect in the caller's transaction, coalescing with any waiting row of the same kind and key while keeping its queue position. */
   enqueue<K extends EffectKind>(kind: K, key: string, payload: EffectPayloads[K]): void {
     this.store.db
-      .prepare(`INSERT INTO effect (kind, key, value, seq, due, since) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(kind, key) DO UPDATE
-      SET value = excluded.value, generation = generation + 1, attempts = 0, error = '', due = excluded.due`)
+      .prepare(
+        `INSERT INTO effect (kind, key, value, seq, due, since) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(kind, key) DO UPDATE
+      SET value = excluded.value, generation = generation + 1, attempts = 0, error = '', due = excluded.due`,
+      )
       .run(
         kind,
         key,
@@ -219,8 +221,10 @@ export class Effects {
   }
   private report(kind: EffectKind): void {
     const row = this.store.db
-      .prepare(`SELECT COUNT(*) AS waiting, MIN(since) AS since, MAX(attempts) AS attempts,
-      (SELECT error FROM effect WHERE kind = ? AND attempts > 0 ORDER BY seq DESC LIMIT 1) AS error FROM effect WHERE kind = ?`)
+      .prepare(
+        `SELECT COUNT(*) AS waiting, MIN(since) AS since, MAX(attempts) AS attempts,
+      (SELECT error FROM effect WHERE kind = ? AND attempts > 0 ORDER BY seq DESC LIMIT 1) AS error FROM effect WHERE kind = ?`,
+      )
       .get(kind, kind);
     const waiting = Number(row?.waiting ?? 0);
     const failing =

@@ -2,7 +2,7 @@
  * The authorization layer: who may originate work, at what strength, and what a later policy change does to a Mandate.
  * These are the rules the project exists for, so they are tested through the real `SettingsSchema` rather than a fake.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import {
   SettingsSchema,
   settingsPolicy,

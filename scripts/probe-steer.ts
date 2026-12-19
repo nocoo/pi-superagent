@@ -14,7 +14,6 @@
  *
  * Usage: pnpm build && node scripts/probe-steer.ts
  */
-// eslint-disable-next-line
 import { mkdtempSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

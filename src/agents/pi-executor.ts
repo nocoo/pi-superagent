@@ -334,8 +334,7 @@ export class PiExecutor implements Executor {
     if (!ticket) return;
     if (event.type === "message_end") {
       const message = event.message as
-        | { role?: string; content?: { type: string; text?: string }[] }
-        | undefined;
+        { role?: string; content?: { type: string; text?: string }[] } | undefined;
       if (message?.role === "user" && Array.isArray(message.content)) {
         const text = message.content.find((part) => part.type === "text")?.text ?? "";
         const id = /^\[task-input ([a-f0-9]+)\]/.exec(text)?.[1];

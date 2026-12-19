@@ -174,8 +174,10 @@ export function storeReads(db: DatabaseSync) {
     /** Messages whose `reply` effect failed, with consecutive failure count and last error, oldest first. */
     failingReplies: (): (Receipt & { attempts: number; error: string })[] =>
       db
-        .prepare(`SELECT o.value, e.attempts, e.error FROM effect e
-    JOIN outbox o ON o.id = e.key WHERE e.kind = 'reply' AND e.attempts > 0 ORDER BY e.seq`)
+        .prepare(
+          `SELECT o.value, e.attempts, e.error FROM effect e
+    JOIN outbox o ON o.id = e.key WHERE e.kind = 'reply' AND e.attempts > 0 ORDER BY e.seq`,
+        )
         .all()
         .map((row) => ({
           ...(JSON.parse(String(row.value)) as Receipt),
@@ -221,8 +223,10 @@ export function storeReads(db: DatabaseSync) {
     /** Outbox receipts by outcome: what still waits, what went out, and what can never be delivered. */
     receipts: (): { pending: number; sent: number; dropped: number } => {
       const row = db
-        .prepare(`SELECT SUM(value ->> '$.status' = 'pending') AS pending,
-      SUM(value ->> '$.status' = 'sent') AS sent, SUM(value ->> '$.status' = 'dropped') AS dropped FROM outbox`)
+        .prepare(
+          `SELECT SUM(value ->> '$.status' = 'pending') AS pending,
+      SUM(value ->> '$.status' = 'sent') AS sent, SUM(value ->> '$.status' = 'dropped') AS dropped FROM outbox`,
+        )
         .get();
       return {
         pending: Number(row?.pending ?? 0),

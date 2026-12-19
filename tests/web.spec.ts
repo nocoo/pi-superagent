@@ -1,7 +1,7 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "bun:test";
 import { createCliBridge, createWebServer, CliBridgeError } from "../src/web/server.ts";
 import { textLines } from "../web/src/diff.ts";
 import { searchResultItems } from "../web/src/models.ts";

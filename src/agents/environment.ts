@@ -99,7 +99,7 @@ export async function prepare(
       (error as { stderr?: string; stdout?: string }).stderr?.trim() ||
       (error as { stdout?: string }).stdout?.trim() ||
       String(error);
-    throw new Error(`The prepare command failed: ${output.slice(0, 2000)}`);
+    throw new Error(`The prepare command failed: ${output.slice(0, 2000)}`, { cause: error });
   }
   await mkdir(directory, { recursive: true });
 }

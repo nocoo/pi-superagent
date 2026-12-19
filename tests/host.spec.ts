@@ -1,5 +1,5 @@
 /** The composition root: it locks its state directory, wires the domain to the Pi adapters, and releases everything. */
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

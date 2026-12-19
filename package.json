@@ -20,17 +20,20 @@
   "engines": {
     "node": ">=22.19.0"
   },
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "build:cli": "tsc -p tsconfig.build.json",
-    "build": "pnpm build:cli && vite build",
-    "typecheck": "tsc --noEmit && tsc -p web/tsconfig.json",
-    "lint": "biome check --error-on-warnings .",
-    "lint:fix": "biome check --write .",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "check": "pnpm typecheck && pnpm build:cli && pnpm test:coverage",
-    "dev": "pnpm build && node lib/cli.js web",
-    "test:live": "pnpm build && node scripts/probe-system.ts"
+    "build": "bun run build:cli && vite build",
+    "typecheck": "bun check --no-script && bun check --no-script -p web/tsconfig.json",
+    "lint": "bun lint --no-script --max-warnings=0",
+    "lint:fix": "bun lint --no-script --fix",
+    "format": "bun fmt --check --no-script",
+    "format:write": "bun fmt --no-script",
+    "check": "bun fmt --check --no-script && bun lint --no-script --max-warnings=0 && bun run typecheck",
+    "test": "bun test tests",
+    "test:coverage": "bun test tests --coverage --coverage-reporter=text --coverage-reporter=lcov --coverage-dir=coverage",
+    "dev": "bun run build && node lib/cli.js web",
+    "test:live": "bun run build && node scripts/probe-system.ts"
   },
   "dependencies": {
     "@earendil-works/pi-coding-agent": "1.8.0",
@@ -43,18 +46,24 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "4.3.5",
+    "@types/bun": "^1.5.0",
     "@types/node": "22.20.0",
     "@types/proper-lockfile": "4.1.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "@vitest/coverage-v8": "4.1.12",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "vite": "^8.4.1",
-    "vitest": "4.1.12"
+    "vite": "^8.4.1"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.0",
+    "minimatch": "^11.0.8",
+    "brace-expansion": "^5.0.12",
+    "undici": "^8.12.2",
+    "ws": "^8.23.0",
+    "semver": "^7.8.6"
   }
 }

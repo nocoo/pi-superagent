@@ -1,4 +1,4 @@
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it } from "bun:test";
 import { execFile, spawn, type ChildProcess } from "node:child_process";
 import { promisify } from "node:util";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -33,11 +33,10 @@ it("runs operator, prompt, source and configuration commands through the live ow
   roots.push(root);
   const state = join(root, "state");
   const cli = async (args: string[]) => {
-    const result = await exec(
-      process.execPath,
-      [executable, "--state-dir", state, "--json", ...args],
-      { timeout: 20_000, env: { ...process.env, NODE_NO_WARNINGS: "1" } },
-    );
+    const result = await exec("node", [executable, "--state-dir", state, "--json", ...args], {
+      timeout: 20_000,
+      env: { ...process.env, NODE_NO_WARNINGS: "1" },
+    });
     return JSON.parse(result.stdout).result;
   };
   await cli([
@@ -106,7 +105,7 @@ it("runs operator, prompt, source and configuration commands through the live ow
   store.tickets.save(ticket);
   store.close();
 
-  const runtime = spawn(process.execPath, [executable, "--state-dir", state, "run"], {
+  const runtime = spawn("node", [executable, "--state-dir", state, "run"], {
     stdio: ["ignore", "pipe", "pipe"],
     env: { ...process.env, NODE_NO_WARNINGS: "1" },
   });

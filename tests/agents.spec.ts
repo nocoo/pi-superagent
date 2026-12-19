@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, afterEach } from "vitest";
+import { describe, expect, it, vi, afterEach } from "bun:test";
 import { textPage, threadPage, readGithubThread, resolveTrigger } from "../src/agents/context.ts";
 import { askTool, reportTool, handbackTool } from "../src/agents/report-tool.ts";
 import { COORDINATOR_TOOL_NAMES, coordinatorTools } from "../src/agents/coordinator-tools.ts";
@@ -46,12 +46,13 @@ describe("investigation context", () => {
     }));
     const pages = vi
       .spyOn(Commands.prototype, "pages")
-      .mockImplementation(async (_schema, path) =>
-        path.startsWith("issues/")
-          ? messages
-          : path.includes("/reviews")
-            ? []
-            : [{ id: 999, body: "Inline review", created_at: "2026-01-02" }],
+      .mockImplementation(
+        async (_schema, path) =>
+          (path.startsWith("issues/")
+            ? messages
+            : path.includes("/reviews")
+              ? []
+              : [{ id: 999, body: "Inline review", created_at: "2026-01-02" }]) as never,
       );
     const first = (await readGithubThread(deployment, 1, 0, 100)) as {
       root: { body: string };

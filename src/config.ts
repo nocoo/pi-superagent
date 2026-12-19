@@ -59,6 +59,7 @@ export async function resolveAccount(
   } catch (error) {
     throw new Error(
       `Cannot read the account ${cli} is signed in to: ${error instanceof Error ? error.message : String(error)}`,
+      { cause: error },
     );
   }
   if (!parsed.login) throw new Error(`${cli} is not signed in to GitHub`);

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { activeRoute, appHref, navigation, routeInfo } from "../web/src/navigation.ts";
 
 describe("dashboard navigation", () => {

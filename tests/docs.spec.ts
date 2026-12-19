@@ -2,7 +2,7 @@
  * The documentation is part of the product, so its links, anchors and file paths are tested: a document that points at
  * a file which no longer exists is worse than no document, because it is believed.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { packageRoot } from "../src/prompts.ts";
@@ -11,6 +11,7 @@ const root = packageRoot();
 const files = [
   ...readdirSync(join(root, "docs"))
     .filter((name) => name.endsWith(".md"))
+    .sort()
     .map((name) => join("docs", name)),
   "README.md",
 ];

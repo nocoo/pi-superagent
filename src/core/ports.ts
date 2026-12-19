@@ -22,8 +22,7 @@ export type GateResult =
 
 /** Whether a Source receives a Trigger; `observed` when it also receives messages not addressed to the agent, and `row` the receiving scope the Policy's admission table names, such as a chat. */
 export type ScopeResult =
-  | { listened: true; observed: boolean; row?: string }
-  | { listened: false; reason: string };
+  { listened: true; observed: boolean; row?: string } | { listened: false; reason: string };
 /** Source configuration as the domain sees it: listening scope per trigger or per recorded Mandate basis. */
 export interface SourceScope {
   scope(input: { source: string; meta: Record<string, unknown> }): ScopeResult;

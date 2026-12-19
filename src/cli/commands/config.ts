@@ -43,8 +43,7 @@ export function configShow(cli: Cli): void {
     const settings = store.settings();
     const account = store.get(KV.runtime.account);
     const github = settings.sources.github?.config as
-      | { repository?: string; cli?: string }
-      | undefined;
+      { repository?: string; cli?: string } | undefined;
     const enabled = settings.policy.rules.filter((rule) => rule.enabled);
 
     emit(
