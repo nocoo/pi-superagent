@@ -1,14 +1,11 @@
-import { useEffect, useRef, useState, type AnchorHTMLAttributes, type ReactNode } from "react";
+import { useEffect, useRef, useState, type AnchorHTMLAttributes } from "react";
 import {
   Button,
   LinkProvider,
   ThemeProvider,
   ThemeToggle,
   Toaster,
-  Tooltip,
-  TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
 } from "@nocoo/basalt";
 import { AppHeader, AppHeaderMenuButton, ProjectLinks } from "@nocoo/basalt/components/app-header";
 import { AvatarInitials } from "@nocoo/basalt/components/avatar";
@@ -21,7 +18,6 @@ import {
   SidebarDrawer,
   SidebarFooter,
   SidebarHeader,
-  SidebarIconItem,
   SidebarItem,
   SidebarNav,
   SidebarPartition,
@@ -46,7 +42,7 @@ import pkg from "../../package.json";
 import { RouteView } from "./App";
 import { useHashRoute } from "./models";
 import { activeRoute, appHref, navigation, navigationGroups, routeInfo } from "./navigation";
-import { focusSearchInputWhenReady, isSearchShortcut } from "./search-focus";
+import { focusSearchInputWhenReady } from "./search-focus";
 
 const icons = {
   dashboard: LayoutDashboard,
@@ -64,31 +60,24 @@ function AppLink({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & {
   return <a {...props} href={appHref(href)} />;
 }
 
-function Hint({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <Tooltip delayDuration={0}>
-      <TooltipTrigger asChild>{children}</TooltipTrigger>
-      <TooltipContent side="right" sideOffset={8}>
-        {label}
-      </TooltipContent>
-    </Tooltip>
-  );
-}
-
 function AppSidebar({
   route,
   navigate,
-  collapsed,
   drawer = false,
   onDismissDrawer,
 }: {
   route: string;
   navigate: (path: string) => void;
-  collapsed: boolean;
   drawer?: boolean;
   onDismissDrawer?: () => void;
 }) {
-  const search = () => navigate("/search");
+  const search = () => {
+    navigate("/search");
+    focusSearchInputWhenReady(
+      { querySelector: (selector) => document.querySelector<HTMLInputElement>(selector) },
+      (callback) => requestAnimationFrame(callback),
+    );
+  };
   return (
     <Sidebar
       resizable={!drawer}
@@ -110,37 +99,26 @@ function AppSidebar({
         />
       </SidebarHeader>
       <SidebarNav aria-label="Superagent 管理导航">
-        <SidebarSearch onClick={search} aria-label="搜索记录" shortcut="⌘K">
+        <SidebarSearch onClick={search} aria-label="搜索记录" shortcut="⌘K" registerShortcut>
           搜索记录
         </SidebarSearch>
         {navigationGroups.map((group) => (
           <div key={group}>
-            {!collapsed && <SidebarPartition>{group}</SidebarPartition>}
+            <SidebarPartition>{group}</SidebarPartition>
             <div className="flex flex-col gap-basalt-nav-gap">
               {navigation
                 .filter((item) => item.group === group)
                 .map((item) => {
                   const Icon = icons[item.icon];
                   const active = activeRoute(route, item.path);
-                  return collapsed && !drawer ? (
-                    <Hint key={item.path} label={item.label}>
-                      <SidebarIconItem
-                        active={active}
-                        aria-label={item.label}
-                        onClick={() => navigate(item.path)}
-                      >
-                        <Icon aria-hidden="true" />
-                      </SidebarIconItem>
-                    </Hint>
-                  ) : (
+                  return (
                     <SidebarItem
                       key={item.path}
                       active={active}
+                      icon={<Icon aria-hidden="true" />}
+                      label={item.label}
                       onClick={() => navigate(item.path)}
-                    >
-                      <Icon aria-hidden="true" />
-                      <span className="flex-1 truncate text-left">{item.label}</span>
-                    </SidebarItem>
+                    />
                   );
                 })}
             </div>
@@ -170,7 +148,6 @@ function AppSidebar({
 
 function Workspace() {
   const { route, navigate } = useHashRoute();
-  const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(() => matchMedia("(max-width: 767px)").matches);
   const [mobileOpen, setMobileOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
@@ -194,20 +171,6 @@ function Workspace() {
     document.title = `${info.title} · Superagent`;
     document.getElementById("workspace-content")?.scrollTo({ top: 0 });
   }, [route, info.title]);
-  useEffect(() => {
-    const search = (event: KeyboardEvent) => {
-      if (!isSearchShortcut(event)) return;
-      event.preventDefault();
-      navigate("/search");
-      setMobileOpen(false);
-      focusSearchInputWhenReady(
-        { querySelector: (selector) => document.querySelector<HTMLInputElement>(selector) },
-        (callback) => requestAnimationFrame(callback),
-      );
-    };
-    window.addEventListener("keydown", search);
-    return () => window.removeEventListener("keydown", search);
-  }, [navigate]);
   return (
     <AppShell layout="workspace" className="relative h-dvh" data-dashboard-shell>
       <AppSkipLink
@@ -219,8 +182,8 @@ function Workspace() {
         跳到内容
       </AppSkipLink>
       {!mobile && (
-        <SidebarProvider collapsed={collapsed} onCollapsedChange={setCollapsed}>
-          <AppSidebar route={route} navigate={go} collapsed={collapsed} />
+        <SidebarProvider>
+          <AppSidebar route={route} navigate={go} />
         </SidebarProvider>
       )}
       {mobile && (
@@ -234,7 +197,6 @@ function Workspace() {
           <AppSidebar
             route={route}
             navigate={go}
-            collapsed={false}
             drawer
             onDismissDrawer={() => setMobileOpen(false)}
           />
