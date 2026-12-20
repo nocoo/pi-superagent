@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.7
+
+- Upgrade `@nocoo/basalt` to `3.7.0` and adopt unified Sidebar controls (`SidebarItem`, `SidebarPartition`, `SidebarSearch registerShortcut`).
+
 ## 0.0.6
 
 - Migrate toolchain from `pnpm` (Biome/Vitest) to Bun `1.5.0` native `check`/`lint`/`fmt`/`test`, lockfile (`bun.lock`), `.githooks/pre-commit`, and native Bun CI slots.
