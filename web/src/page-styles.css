@@ -56,17 +56,6 @@
   width: 100%;
 }
 
-.sa-field {
-  display: grid;
-  gap: var(--basalt-space-field-gap);
-  min-width: 0;
-}
-
-.sa-field > span {
-  font-size: var(--basalt-text-sm);
-  font-weight: 600;
-}
-
 .sa-json,
 .sa-diff {
   min-width: 0;

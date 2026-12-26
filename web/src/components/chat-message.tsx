@@ -37,12 +37,12 @@ export function ChatMessage({ variant, content, author, className }: ChatMessage
           data-basalt-surface={variant === "user" ? "" : undefined}
           className={`min-w-0 space-y-basalt-content-gap ${
             variant === "user"
-              ? "max-w-[90%] rounded-basalt-lg px-basalt-panel-x py-basalt-panel-y"
+              ? "max-w-9/10 rounded-basalt-lg px-basalt-panel-x py-basalt-panel-y"
               : "w-full"
           }`}
         >
           {content && (
-            <p className="whitespace-pre-wrap break-words text-basalt-base leading-[var(--basalt-line-relaxed)]">
+            <p className="whitespace-pre-wrap break-words text-basalt-base leading-basalt-relaxed">
               {content}
             </p>
           )}
@@ -51,7 +51,7 @@ export function ChatMessage({ variant, content, author, className }: ChatMessage
       {content && (
         <div
           data-slot="chat-actions"
-          className={`flex flex-wrap items-center gap-basalt-space-xs text-basalt-muted-foreground ${
+          className={`flex flex-wrap items-center gap-basalt-space-sm text-basalt-muted-foreground ${
             variant === "user"
               ? "justify-end -mr-[calc((var(--basalt-size-action)-var(--basalt-size-icon))/2)]"
               : "-ml-[calc((var(--basalt-size-action)-var(--basalt-size-icon))/2)]"
@@ -63,7 +63,7 @@ export function ChatMessage({ variant, content, author, className }: ChatMessage
             aria-label={copied ? "Copied" : "Copy message"}
             onClick={() => void copy()}
           >
-            {copied ? <Check strokeWidth={1.5} /> : <Copy strokeWidth={1.5} />}
+            {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
           </Button>
         </div>
       )}

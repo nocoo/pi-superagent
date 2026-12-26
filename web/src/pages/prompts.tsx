@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger, toast } from "@nocoo/basalt";
 import { Button } from "@nocoo/basalt/components/button";
+import { Field } from "@nocoo/basalt/components/field";
 import { Textarea } from "@nocoo/basalt/components/textarea";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { SectionRule } from "@nocoo/basalt/components/section-rule";
@@ -160,8 +161,7 @@ export function PromptsPage() {
           <SectionCard title="Prompt 草稿">
             <form className="sa-form" onSubmit={save}>
               {(["orchestrator", "assess", "work", "shared"] as const).map((name) => (
-                <label key={name} htmlFor={`prompt-${name}`} className="sa-field">
-                  <span>{name}</span>
+                <Field key={name} label={name} htmlFor={`prompt-${name}`}>
                   <Textarea
                     id={`prompt-${name}`}
                     aria-label={name}
@@ -169,7 +169,7 @@ export function PromptsPage() {
                     value={config[name]}
                     onChange={(event) => editConfig({ ...config, [name]: event.target.value })}
                   />
-                </label>
+                </Field>
               ))}
               <div className="sa-actions">
                 <Button type="submit" loading={mutation.busy}>
@@ -181,31 +181,33 @@ export function PromptsPage() {
         </TabsContent>
 
         <TabsContent value="preview">
-          <div className="sa-actions">
-            <Button
-              variant="outline"
-              size="sm"
-              loading={mutation.busy}
-              onClick={() => void previewDraft()}
-            >
-              生成预览
-            </Button>
-          </div>
-          {preview ? (
-            <div className="sa-grid">
-              <SectionCard title="Orchestrator">
-                <pre className="sa-json">{preview.prompts.orchestrator}</pre>
-              </SectionCard>
-              <SectionCard title="Assessor">
-                <pre className="sa-json">{preview.prompts.assess}</pre>
-              </SectionCard>
-              <SectionCard title="Worker">
-                <pre className="sa-json">{preview.prompts.work}</pre>
-              </SectionCard>
+          <div className="sa-stack">
+            <div className="sa-actions">
+              <Button
+                variant="outline"
+                size="sm"
+                loading={mutation.busy}
+                onClick={() => void previewDraft()}
+              >
+                生成预览
+              </Button>
             </div>
-          ) : (
-            <EmptyState label="尚未生成预览" />
-          )}
+            {preview ? (
+              <div className="sa-grid">
+                <SectionCard title="Orchestrator">
+                  <pre className="sa-json">{preview.prompts.orchestrator}</pre>
+                </SectionCard>
+                <SectionCard title="Assessor">
+                  <pre className="sa-json">{preview.prompts.assess}</pre>
+                </SectionCard>
+                <SectionCard title="Worker">
+                  <pre className="sa-json">{preview.prompts.work}</pre>
+                </SectionCard>
+              </div>
+            ) : (
+              <EmptyState label="尚未生成预览" />
+            )}
+          </div>
         </TabsContent>
 
         <TabsContent value="compare">

@@ -34,7 +34,7 @@ export function ToolChips({ steps, title, defaultOpen = true, className }: ToolC
     <Collapsible
       open={open}
       onOpenChange={setOpen}
-      className={`basalt-ui w-full space-y-basalt-content-gap leading-[var(--basalt-line-body)] ${className ?? ""}`}
+      className={`basalt-ui w-full space-y-basalt-content-gap leading-basalt-body ${className ?? ""}`}
     >
       <CollapsibleTrigger className="rounded-basalt-sm px-basalt-row-x py-basalt-control-y text-basalt-muted-foreground">
         <span role="status">{title ?? `${steps.length} tool calls · ${completed} complete`}</span>
@@ -59,7 +59,7 @@ export function ToolChips({ steps, title, defaultOpen = true, className }: ToolC
                   <span className="flex min-w-0 flex-wrap items-center gap-x-basalt-row-gap">
                     <span>{step.label}</span>
                     {step.target && (
-                      <span className="max-w-full truncate font-mono text-basalt-base text-basalt-muted-foreground">
+                      <span className="max-w-full truncate font-basalt-mono text-basalt-base text-basalt-muted-foreground">
                         {step.target}
                       </span>
                     )}
@@ -72,9 +72,9 @@ export function ToolChips({ steps, title, defaultOpen = true, className }: ToolC
                     {step.status === "running" ? (
                       <Loader size={12} showLabel={false} showElapsed={false} aria-hidden="true" />
                     ) : step.status === "complete" ? (
-                      <Check size={12} />
+                      <Check size={12} aria-hidden="true" />
                     ) : step.status === "error" ? (
-                      <CircleAlert size={12} className="text-basalt-danger" />
+                      <CircleAlert size={12} aria-hidden="true" className="text-basalt-danger" />
                     ) : null}
                   </span>
                 </span>

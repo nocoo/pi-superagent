@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger, toast } from "@nocoo/basalt";
 import { Button } from "@nocoo/basalt/components/button";
+import { Field } from "@nocoo/basalt/components/field";
 import { Textarea } from "@nocoo/basalt/components/textarea";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { SectionRule } from "@nocoo/basalt/components/section-rule";
@@ -125,8 +126,7 @@ export function ConfigPage() {
                 void importConfig(event);
               }}
             >
-              <label htmlFor="config-settings-json" className="sa-field">
-                <span>完整 settings JSON</span>
+              <Field label="完整 settings JSON" htmlFor="config-settings-json">
                 <Textarea
                   id="config-settings-json"
                   aria-label="完整 settings JSON"
@@ -139,7 +139,7 @@ export function ConfigPage() {
                       setBaseRevision(typeof data.revision === "number" ? data.revision : 0);
                   }}
                 />
-              </label>
+              </Field>
               <div className="sa-actions">
                 <ConfirmAction
                   label="导入配置"
@@ -154,45 +154,47 @@ export function ConfigPage() {
         </TabsContent>
 
         <TabsContent value="current">
-          <div className="sa-grid">
-            <SectionCard title="运行模式">
-              <KeyValue
-                entries={[
-                  ["暂停", summary.paused === true ? "是" : "否"],
-                  ["Eval 模式", summary.evalMode],
-                ]}
-              />
-            </SectionCard>
-            <SectionCard title="模型">
-              <KeyValue
-                entries={[
-                  ["Eval 模型", summary.evalModel],
-                  ["执行模型", summary.executorModel],
-                ]}
-              />
-            </SectionCard>
-            <SectionCard title="并发与来源">
-              <KeyValue
-                entries={[
-                  ["最大 Worker", summary.maxWorkers],
-                  ["启用来源", summary.sources],
-                ]}
-              />
-            </SectionCard>
-            <SectionCard title="策略">
-              <KeyValue
-                entries={[
-                  ["版本", data.policyVersion],
-                  ["规则数", summary.policyRules],
-                  ["配置版本", data.revision],
-                ]}
-              />
+          <div className="sa-stack">
+            <div className="sa-grid">
+              <SectionCard title="运行模式">
+                <KeyValue
+                  entries={[
+                    ["暂停", summary.paused === true ? "是" : "否"],
+                    ["Eval 模式", summary.evalMode],
+                  ]}
+                />
+              </SectionCard>
+              <SectionCard title="模型">
+                <KeyValue
+                  entries={[
+                    ["Eval 模型", summary.evalModel],
+                    ["执行模型", summary.executorModel],
+                  ]}
+                />
+              </SectionCard>
+              <SectionCard title="并发与来源">
+                <KeyValue
+                  entries={[
+                    ["最大 Worker", summary.maxWorkers],
+                    ["启用来源", summary.sources],
+                  ]}
+                />
+              </SectionCard>
+              <SectionCard title="策略">
+                <KeyValue
+                  entries={[
+                    ["版本", data.policyVersion],
+                    ["规则数", summary.policyRules],
+                    ["配置版本", data.revision],
+                  ]}
+                />
+              </SectionCard>
+            </div>
+            <SectionRule title="高级数据" />
+            <SectionCard title="完整配置">
+              <JsonPreview value={data.settings} />
             </SectionCard>
           </div>
-          <SectionRule title="高级数据" />
-          <SectionCard title="完整配置">
-            <JsonPreview value={data.settings} />
-          </SectionCard>
         </TabsContent>
 
         <TabsContent value="history">

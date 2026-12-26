@@ -71,47 +71,51 @@ export function ChatComposer({
   };
 
   return (
-    <form className={`basalt-ui shrink-0 ${className ?? ""}`} onSubmit={onSubmit}>
-      <div className="basalt-focus-group rounded-basalt-lg bg-basalt-control p-basalt-space-lg ring-1 ring-basalt-border">
-        <Textarea
-          ref={ref}
-          value={text}
-          onChange={(event) => update(event.target.value)}
-          onCompositionStart={() => {
-            composingRef.current = true;
-          }}
-          onCompositionEnd={() => {
-            composingRef.current = false;
-          }}
-          onKeyDown={onKeyDown}
-          rows={1}
-          placeholder={placeholder}
-          disabled={disabled || pending}
-          aria-label={label}
-          aria-describedby={error ? errorId : undefined}
-          className="basalt-chat-input min-h-[calc(1lh+var(--basalt-space-2))] resize-none overflow-y-auto border-0 bg-transparent px-basalt-space-sm py-basalt-space-sm text-basalt-base leading-[var(--basalt-line-body)] shadow-none ring-0 outline-none"
+    <form
+      className={
+        className
+          ? `flex shrink-0 flex-col gap-basalt-control-gap ${className}`
+          : "flex shrink-0 flex-col gap-basalt-control-gap"
+      }
+      onSubmit={onSubmit}
+    >
+      <Textarea
+        ref={ref}
+        value={text}
+        onChange={(event) => update(event.target.value)}
+        onCompositionStart={() => {
+          composingRef.current = true;
+        }}
+        onCompositionEnd={() => {
+          composingRef.current = false;
+        }}
+        onKeyDown={onKeyDown}
+        rows={2}
+        autoResize
+        maxRows={8}
+        placeholder={placeholder}
+        disabled={disabled || pending}
+        aria-label={label}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+      />
+      <div className="flex items-center justify-between gap-basalt-control-gap">
+        {error ? (
+          <p id={errorId} role="alert" className="text-basalt-sm text-basalt-danger">
+            {error}
+          </p>
+        ) : (
+          <span />
+        )}
+        <Button
+          type="submit"
+          size="icon"
+          disabled={!canSend}
+          loading={pending}
+          aria-label={sendLabel}
+          icon={<ArrowUp aria-hidden="true" />}
         />
-        <div className="mt-basalt-content-gap flex items-center justify-end gap-basalt-content-gap">
-          <Button
-            type="submit"
-            size="icon"
-            disabled={!canSend}
-            loading={pending}
-            aria-label={sendLabel}
-          >
-            <ArrowUp className="h-basalt-4 w-basalt-4" strokeWidth={2.25} />
-          </Button>
-        </div>
       </div>
-      {error && (
-        <p
-          id={errorId}
-          role="alert"
-          className="mt-basalt-content-gap text-basalt-sm text-basalt-danger"
-        >
-          {error}
-        </p>
-      )}
     </form>
   );
 }
