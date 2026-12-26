@@ -1,7 +1,5 @@
 import { Component, Suspense, lazy, type ReactNode } from "react";
 import { Button, LayerCard } from "@nocoo/basalt";
-import { Empty } from "@nocoo/basalt/components/empty";
-import { Loader } from "@nocoo/basalt/components/loader";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { activeRoute, routeInfo } from "./navigation";
 import "./page-styles.css";
@@ -51,7 +49,7 @@ class PageBoundary extends Component<{ children: ReactNode }, { error?: Error }>
     if (this.state.error)
       return (
         <LayerCard>
-          <Empty
+          <LayerCard.Empty
             title="页面加载失败"
             description={this.state.error.message}
             action={<Button onClick={() => window.location.reload()}>刷新页面</Button>}
@@ -68,7 +66,7 @@ function Page({ route, navigate }: RoutePageProps) {
       <>
         <PageHeader title="页面不存在" description="这个地址没有对应的工作区页面。" />
         <LayerCard>
-          <Empty
+          <LayerCard.Empty
             title="找不到此页面"
             action={<Button onClick={() => navigate("/")}>返回概览</Button>}
           />
@@ -93,7 +91,7 @@ export function RouteView(props: RoutePageProps) {
       <Suspense
         fallback={
           <LayerCard>
-            <Loader label="正在加载页面…" />
+            <LayerCard.Loading label="正在加载页面…" />
           </LayerCard>
         }
       >

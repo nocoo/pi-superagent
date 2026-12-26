@@ -16,9 +16,6 @@ import {
   CollapsibleTrigger,
 } from "@nocoo/basalt";
 import { DescriptionList } from "@nocoo/basalt/components/description-list";
-import { Empty } from "@nocoo/basalt/components/empty";
-import { Loader } from "@nocoo/basalt/components/loader";
-import { Skeleton } from "@nocoo/basalt/components/skeleton";
 import { LayerCard } from "@nocoo/basalt/components/layer-card";
 import { formatValue } from "./models";
 import { statusLabel } from "./presentation";
@@ -35,23 +32,16 @@ export function dataError<T>(
 
 export function LoadingState({ label = "正在读取…" }: { label?: string }) {
   return (
-    <LayerCard className="sa-state sa-loading">
-      <LayerCard.Loading label={label}>
-        <Loader label={label} showElapsed={false} />
-        <div className="sa-skeletons">
-          <Skeleton height={10} width="60%" />
-          <Skeleton height={10} width="50%" />
-          <Skeleton height={10} width="42.5%" />
-        </div>
-      </LayerCard.Loading>
+    <LayerCard>
+      <LayerCard.Loading label={label} />
     </LayerCard>
   );
 }
 
 export function ErrorState({ error, reload }: { error: Error; reload?: () => void }) {
   return (
-    <LayerCard className="sa-state">
-      <Empty
+    <LayerCard>
+      <LayerCard.Empty
         role="alert"
         title="读取失败"
         description={error.message}
@@ -75,8 +65,8 @@ export function EmptyState({
   reload?: () => void;
 }) {
   return (
-    <LayerCard className="sa-state">
-      <Empty
+    <LayerCard>
+      <LayerCard.Empty
         role="status"
         title={label}
         action={
@@ -95,22 +85,18 @@ export function SectionCard({
   title,
   children,
   actions,
-  className,
   attached = false,
 }: {
   title: ReactNode;
   children: ReactNode;
   actions?: ReactNode;
-  className?: string;
   attached?: boolean;
 }) {
   return (
-    <LayerCard className={`sa-panel ${className ?? ""}`}>
+    <LayerCard>
       <LayerCard.Header>
-        <div className="sa-card-heading">
-          <span>{title}</span>
-          {actions}
-        </div>
+        <LayerCard.Title>{title}</LayerCard.Title>
+        {actions}
       </LayerCard.Header>
       {attached ? children : <LayerCard.Body>{children}</LayerCard.Body>}
     </LayerCard>
@@ -222,6 +208,7 @@ export function ConfirmAction({
         <AlertDialogFooter>
           <AlertDialogCancel>取消</AlertDialogCancel>
           <AlertDialogAction
+            variant={destructive ? "destructive" : "default"}
             onClick={() => {
               void (async () => {
                 try {

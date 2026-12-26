@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type AnchorHTMLAttributes } from "react";
+import { forwardRef, useEffect, useRef, useState, type AnchorHTMLAttributes } from "react";
 import {
   Button,
   LinkProvider,
@@ -56,9 +56,12 @@ const icons = {
   prompts: FileText,
 };
 
-function AppLink({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
-  return <a {...props} href={appHref(href)} />;
-}
+const AppLink = forwardRef<
+  HTMLAnchorElement,
+  AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
+>(function AppLink({ href, ...props }, ref) {
+  return <a ref={ref} {...props} href={appHref(href)} />;
+});
 
 function AppSidebar({
   route,
@@ -205,6 +208,7 @@ function Workspace() {
       <AppMain>
         <AppHeader
           title={info.title}
+          titleAs="span"
           breadcrumbs={info.breadcrumbs}
           density="compact"
           leading={

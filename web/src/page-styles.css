@@ -5,13 +5,9 @@
   gap: var(--basalt-space-layout-lg);
 }
 
-.sa-page-section,
 .sa-stack,
 .sa-form,
-.sa-grid,
-.sa-actions,
-.sa-card-heading,
-.sa-inline {
+.sa-actions {
   display: flex;
   min-width: 0;
 }
@@ -19,75 +15,41 @@
 .sa-stack,
 .sa-form {
   flex-direction: column;
-}
-
-.sa-stack,
-.sa-form,
-.sa-grid,
-.sa-page-section {
   gap: var(--basalt-space-layout);
 }
 
-.sa-inline,
-.sa-actions,
-.sa-card-heading {
+.sa-actions {
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--basalt-space-control-gap);
-}
-
-.sa-card-heading {
-  width: 100%;
-  justify-content: space-between;
-}
-
-.sa-actions {
   justify-content: flex-end;
+  gap: var(--basalt-space-control-gap);
 }
 
 .sa-grid {
   display: grid;
+  min-width: 0;
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--basalt-space-layout);
 }
 
 .sa-two-column {
   display: grid;
+  min-width: 0;
   grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
   gap: var(--basalt-space-layout);
 }
 
-.sa-panel {
+.sa-page > *,
+.sa-stack > *,
+.sa-grid > *,
+.sa-two-column > * {
   min-width: 0;
-}
-
-.sa-state {
-  align-items: center;
-  justify-content: center;
-}
-
-.sa-skeletons {
-  display: grid;
-  gap: var(--basalt-space-control-gap);
-  width: 100%;
-}
-
-.sa-card-heading > span {
-  min-width: 0;
-  overflow-wrap: anywhere;
 }
 
 .sa-issue {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: var(--basalt-leading-relaxed);
-}
-
-.sa-muted {
-  color: var(--basalt-muted-foreground);
-}
-
-.sa-small {
-  font-size: var(--basalt-text-sm);
 }
 
 .sa-form {
@@ -113,15 +75,15 @@
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  color: var(--basalt-foreground);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: hsl(var(--basalt-foreground));
+  font-family: var(--basalt-font-mono);
   font-size: var(--basalt-text-sm);
   line-height: var(--basalt-leading-relaxed);
 }
 
 .sa-json-trigger {
   min-height: var(--basalt-size-control);
-  color: var(--basalt-muted-foreground);
+  color: hsl(var(--basalt-muted-foreground));
   font-size: var(--basalt-text-sm);
 }
 
@@ -131,12 +93,12 @@
 }
 
 .sa-diff-remove {
-  color: var(--basalt-destructive);
-  background: var(--basalt-destructive);
+  color: var(--basalt-tag-danger-foreground);
+  background: var(--basalt-tag-danger);
 }
 
 .sa-diff-same {
-  color: var(--basalt-muted-foreground);
+  color: hsl(var(--basalt-muted-foreground));
 }
 
 .sa-search {
