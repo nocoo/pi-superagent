@@ -89,7 +89,7 @@ function AppSidebar({
     >
       <SidebarHeader>
         <SidebarBrand
-          logo={<Bot data-testid="brand-mark" aria-label="Superagent" strokeWidth={1.5} />}
+          logo={<Bot data-testid="brand-mark" aria-label="Superagent" />}
           name="Superagent"
           version={`v${pkg.version}`}
           action={
@@ -151,7 +151,6 @@ function AppSidebar({
 
 function Workspace() {
   const { route, navigate } = useHashRoute();
-  const [mobile, setMobile] = useState(() => matchMedia("(max-width: 767px)").matches);
   const [mobileOpen, setMobileOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   const info = routeInfo(route);
@@ -159,23 +158,15 @@ function Workspace() {
     navigate(path);
     setMobileOpen(false);
   };
-  useEffect(() => {
-    const media = matchMedia("(max-width: 767px)");
-    const update = () => {
-      setMobile(media.matches);
-      if (!media.matches) setMobileOpen(false);
-    };
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
   // biome-ignore lint/correctness/useExhaustiveDependencies: Reset scroll and mobile menu on route change.
   useEffect(() => {
     setMobileOpen(false);
     document.title = `${info.title} · Superagent`;
     document.getElementById("workspace-content")?.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0 });
   }, [route, info.title]);
   return (
-    <AppShell layout="workspace" className="relative h-dvh" data-dashboard-shell>
+    <AppShell className="relative" data-dashboard-shell>
       <AppSkipLink
         onClick={(event) => {
           event.preventDefault();
@@ -184,27 +175,25 @@ function Workspace() {
       >
         跳到内容
       </AppSkipLink>
-      {!mobile && (
+      <div className="hidden shrink-0 md:flex">
         <SidebarProvider>
           <AppSidebar route={route} navigate={go} />
         </SidebarProvider>
-      )}
-      {mobile && (
-        <SidebarDrawer
-          open={mobileOpen}
-          onOpenChange={setMobileOpen}
-          returnFocusRef={menu}
-          id="mobile-navigation"
-          title="Superagent 导航"
-        >
-          <AppSidebar
-            route={route}
-            navigate={go}
-            drawer
-            onDismissDrawer={() => setMobileOpen(false)}
-          />
-        </SidebarDrawer>
-      )}
+      </div>
+      <SidebarDrawer
+        open={mobileOpen}
+        onOpenChange={setMobileOpen}
+        returnFocusRef={menu}
+        id="mobile-navigation"
+        title="Superagent 导航"
+      >
+        <AppSidebar
+          route={route}
+          navigate={go}
+          drawer
+          onDismissDrawer={() => setMobileOpen(false)}
+        />
+      </SidebarDrawer>
       <AppMain>
         <AppHeader
           title={info.title}
@@ -212,13 +201,14 @@ function Workspace() {
           breadcrumbs={info.breadcrumbs}
           density="compact"
           leading={
-            mobile ? (
-              <AppHeaderMenuButton
-                ref={menu}
-                label="打开导航"
-                onClick={() => setMobileOpen(true)}
-              />
-            ) : undefined
+            <AppHeaderMenuButton
+              ref={menu}
+              className="md:hidden"
+              label="打开导航"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setMobileOpen(true)}
+            />
           }
           actions={
             <>
@@ -227,13 +217,11 @@ function Workspace() {
             </>
           }
         />
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col px-basalt-space-lg pb-basalt-space-lg md:px-basalt-layout-sm md:pb-basalt-layout-sm">
-          <ContentIsland id="workspace-content" className="relative min-w-0">
-            <div className="flex min-w-0 flex-col gap-basalt-layout-lg">
-              <RouteView route={route} navigate={go} />
-            </div>
-          </ContentIsland>
-        </div>
+        <ContentIsland id="workspace-content" className="relative">
+          <div className="flex min-w-0 flex-col gap-basalt-layout-lg">
+            <RouteView route={route} navigate={go} />
+          </div>
+        </ContentIsland>
       </AppMain>
     </AppShell>
   );

@@ -92,9 +92,15 @@
 
 .sa-search {
   display: grid;
+  min-width: 0;
+  max-width: 100%;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--basalt-space-control-gap);
   align-items: center;
+}
+
+.sa-search > * {
+  min-width: 0;
 }
 
 .sa-chat-feed,
@@ -128,6 +134,7 @@
 
 @media (max-width: 767px) {
   .sa-search {
+    width: 100%;
     grid-template-columns: minmax(0, 1fr);
   }
 

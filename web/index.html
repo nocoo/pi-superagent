@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131313" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Superagent</title>
@@ -18,6 +20,16 @@
         document.documentElement.classList.toggle("dark", dark);
         document.documentElement.classList.toggle("light", !dark);
         document.documentElement.dataset.mode = dark ? "dark" : "light";
+        if (saved === "dark" || saved === "light") {
+          const color = dark ? "#131313" : "#f2f2f2";
+          for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+            if (meta.hasAttribute("media") && meta.dataset.basaltThemeMedia === undefined) {
+              meta.dataset.basaltThemeMedia = meta.getAttribute("media") ?? "";
+            }
+            meta.removeAttribute("media");
+            meta.setAttribute("content", color);
+          }
+        }
       })();
     </script>
   </head>
