@@ -54,7 +54,7 @@ export function ToolChips({ steps, title, defaultOpen = true, className }: ToolC
               >
                 <span className="flex min-w-0 items-start gap-basalt-row-gap text-basalt-base leading-basalt-row">
                   <span className="flex h-[var(--basalt-line-row)] w-basalt-icon-lg shrink-0 items-center justify-center">
-                    <Icon aria-hidden="true" className="size-basalt-icon-lg" strokeWidth={1.5} />
+                    <Icon aria-hidden="true" className="size-basalt-icon-lg" />
                   </span>
                   <span className="flex min-w-0 flex-wrap items-center gap-x-basalt-row-gap">
                     <span>{step.label}</span>
