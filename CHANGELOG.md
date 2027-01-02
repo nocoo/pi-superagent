@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.8
+
+- Upgrade `@nocoo/basalt` to `^3.10.5`, migrate the web panel shell to responsive `AppShell` with direct `ContentIsland` and CSS-first `Sidebar`/`SidebarDrawer`, add light/dark `theme-color` and L0 `html` background without root height locks, and harden narrow mobile grids.
+- Routine dependency updates (`@earendil-works/pi-coding-agent` `1.12.0`, `typebox` `1.4.13`, `vite` `8.4.6`, `@vitejs/plugin-react` `6.4.0`, `@playwright/test` `1.66.1`, `ws` `8.23.4`, `minimatch` `11.0.31`).
+
 ## 0.0.7
 
 - Upgrade `@nocoo/basalt` to `3.7.0` and adopt unified Sidebar controls (`SidebarItem`, `SidebarPartition`, `SidebarSearch registerShortcut`).
